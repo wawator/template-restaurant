@@ -1,0 +1,1134 @@
+/* ============================================================
+   VARIABLES DE PERSONNALISATION — à adapter pour chaque client
+   ============================================================ */
+:root {
+  /* --- Identité --- */
+  --nom-restaurant:    "Le Relais du Val";
+  --sous-titre:        "Cuisine de terroir · Bléré";
+  --ville:             "Bléré";
+  --region:            "Touraine, Indre-et-Loire";
+
+  /* --- Couleurs --- */
+  --couleur-bordeaux:        #6B2737;   /* bordeaux profond */
+  --couleur-bordeaux-fonce:  #4E1B28;
+  --couleur-bordeaux-clair:  #8B3347;
+  --couleur-or:              #C9A84C;   /* or chaud */
+  --couleur-or-clair:        #DFC07A;
+  --couleur-creme:           #F9F4EC;   /* crème chaude */
+  --couleur-creme-fonce:     #EDE5D8;
+  --couleur-brun:            #2A1A1A;   /* brun quasi-noir */
+  --couleur-texte:           #3D2B1F;
+  --couleur-texte-clair:     #7A6055;
+  --couleur-blanc:           #FFFFFF;
+  --couleur-bordure:         #DDD0BE;
+
+  /* --- Typographie --- */
+  --font-titre:  'Playfair Display', Georgia, serif;
+  --font-corps:  'Lato', sans-serif;
+  --font-menu:   'Cormorant Garamond', Georgia, serif;  /* pour la carte */
+  --taille-base: 16px;
+
+  /* --- Espacements --- */
+  --section-padding: 5rem 1.5rem;
+  --rayon-btn:       3px;
+  --rayon-carte:     6px;
+
+  /* --- Transitions --- */
+  --transition: 0.25s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--taille-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-corps);
+  color: var(--couleur-texte);
+  background-color: var(--couleur-blanc);
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul { list-style: none; }
+
+/* ============================================================
+   UTILITAIRES
+   ============================================================ */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--rayon-btn);
+  font-family: var(--font-corps);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+.btn-or {
+  background-color: var(--couleur-or);
+  color: var(--couleur-brun);
+}
+
+.btn-or:hover {
+  background-color: var(--couleur-or-clair);
+}
+
+.btn-bordeaux {
+  background-color: var(--couleur-bordeaux);
+  color: var(--couleur-blanc);
+}
+
+.btn-bordeaux:hover {
+  background-color: var(--couleur-bordeaux-fonce);
+}
+
+.btn-outline-blanc {
+  background-color: transparent;
+  color: var(--couleur-blanc);
+  border: 1.5px solid rgba(255,255,255,0.6);
+}
+
+.btn-outline-blanc:hover {
+  background-color: rgba(255,255,255,0.1);
+  border-color: var(--couleur-blanc);
+}
+
+.section-titre {
+  font-family: var(--font-titre);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--couleur-bordeaux);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.section-ornement {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-ornement::before,
+.section-ornement::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background-color: var(--couleur-or);
+}
+
+.section-ornement-texte {
+  font-size: 1.2rem;
+  color: var(--couleur-or);
+  line-height: 1;
+}
+
+.section-sous-titre {
+  color: var(--couleur-texte-clair);
+  font-size: 1.05rem;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+.section-entete {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+/* ============================================================
+   HEADER / NAVIGATION
+   ============================================================ */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--couleur-brun);
+  border-bottom: 2px solid var(--couleur-or);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+}
+
+.logo-nom {
+  font-family: var(--font-titre);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--couleur-creme);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.logo-sous {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--couleur-or);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-liste {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-liste a {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(249,244,236,0.75);
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-liste a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--couleur-or);
+  transition: width var(--transition);
+}
+
+.nav-liste a:hover,
+.nav-liste a.actif {
+  color: var(--couleur-creme);
+}
+
+.nav-liste a:hover::after,
+.nav-liste a.actif::after {
+  width: 100%;
+}
+
+.nav-resa {
+  background-color: var(--couleur-or) !important;
+  color: var(--couleur-brun) !important;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--rayon-btn);
+  font-weight: 700;
+  transition: background-color var(--transition) !important;
+}
+
+.nav-resa:hover {
+  background-color: var(--couleur-or-clair) !important;
+  color: var(--couleur-brun) !important;
+}
+
+.nav-resa::after { display: none !important; }
+
+/* Hamburger */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background-color: var(--couleur-creme);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.menu-toggle.actif span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle.actif span:nth-child(2) { opacity: 0; }
+.menu-toggle.actif span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--couleur-brun);
+  text-align: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+}
+
+/* Vignette pour lisibilité */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(42,26,26,0.6) 100%);
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 1;
+  max-width: 740px;
+  padding: 90px 1.5rem 3rem;
+}
+
+.hero-chapeau {
+  font-family: var(--font-menu);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--couleur-or);
+  letter-spacing: 0.12em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-titre {
+  font-family: var(--font-titre);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 700;
+  color: var(--couleur-creme);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-trait {
+  width: 60px;
+  height: 2px;
+  background-color: var(--couleur-or);
+  margin: 1.25rem auto;
+}
+
+.hero-accroche {
+  font-family: var(--font-menu);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: rgba(249,244,236,0.85);
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Bandeau horaires dans le hero */
+.hero-horaires {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: rgba(42,26,26,0.85);
+  border-top: 1px solid rgba(201,168,76,0.3);
+  backdrop-filter: blur(4px);
+}
+
+.hero-horaires-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 0.85rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-horaires-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(249,244,236,0.8);
+}
+
+.hero-horaires-item .icone {
+  color: var(--couleur-or);
+  font-size: 1rem;
+}
+
+/* ============================================================
+   SECTION : CARTE DU JOUR
+   ============================================================ */
+#carte {
+  padding: var(--section-padding);
+  background-color: var(--couleur-creme);
+}
+
+.carte-intro {
+  font-family: var(--font-menu);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--couleur-texte-clair);
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.carte-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.carte-categorie-titre {
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  color: var(--couleur-or);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--couleur-bordure);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.carte-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.plat-carte {
+  background-color: var(--couleur-blanc);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(42,26,26,0.07);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.plat-carte:hover {
+  box-shadow: 0 8px 28px rgba(42,26,26,0.12);
+  transform: translateY(-3px);
+}
+
+.plat-img-wrapper {
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  background-color: var(--couleur-creme-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plat-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.plat-carte:hover .plat-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.img-placeholder {
+  font-size: 3.5rem;
+  color: rgba(42,26,26,0.15);
+  user-select: none;
+}
+
+.plat-info {
+  padding: 1.25rem;
+}
+
+.plat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  gap: 1rem;
+}
+
+.plat-nom {
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  color: var(--couleur-brun);
+}
+
+.plat-prix {
+  font-family: var(--font-menu);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--couleur-bordeaux);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.plat-desc {
+  font-size: 0.88rem;
+  color: var(--couleur-texte-clair);
+  font-style: italic;
+}
+
+.plat-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2px;
+}
+
+.plat-badge.suggestion {
+  background-color: var(--couleur-bordeaux);
+  color: var(--couleur-blanc);
+}
+
+.plat-badge.veggie {
+  background-color: #4A7C59;
+  color: var(--couleur-blanc);
+}
+
+.carte-note {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-family: var(--font-menu);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--couleur-texte-clair);
+}
+
+/* ============================================================
+   SECTION : HORAIRES & INFOS PRATIQUES
+   ============================================================ */
+#horaires {
+  padding: var(--section-padding);
+  background-color: var(--couleur-bordeaux);
+  position: relative;
+  overflow: hidden;
+}
+
+#horaires::before {
+  content: '🍷';
+  position: absolute;
+  right: -2rem;
+  bottom: -2rem;
+  font-size: 16rem;
+  opacity: 0.05;
+  user-select: none;
+}
+
+#horaires .section-titre {
+  color: var(--couleur-creme);
+}
+
+#horaires .section-sous-titre {
+  color: rgba(249,244,236,0.65);
+}
+
+.horaires-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.horaires-tableau {
+  background-color: rgba(249,244,236,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+}
+
+.horaires-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.horaires-ligne:last-child {
+  border-bottom: none;
+}
+
+.horaires-ligne.ferme {
+  opacity: 0.45;
+}
+
+.horaires-ligne.ferme .horaires-service {
+  font-style: italic;
+}
+
+.horaires-jour {
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-creme);
+}
+
+.horaires-service {
+  font-size: 0.88rem;
+  color: rgba(249,244,236,0.75);
+  text-align: right;
+}
+
+.horaires-service strong {
+  color: var(--couleur-or);
+}
+
+.horaires-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.horaire-info-bloc {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.horaire-info-icone {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.horaire-info-texte strong {
+  display: block;
+  font-family: var(--font-titre);
+  font-size: 1rem;
+  color: var(--couleur-or);
+  margin-bottom: 0.25rem;
+}
+
+.horaire-info-texte p,
+.horaire-info-texte a {
+  color: rgba(249,244,236,0.8);
+  font-size: 0.92rem;
+}
+
+.horaire-info-texte a:hover {
+  color: var(--couleur-or);
+}
+
+/* ============================================================
+   SECTION : GALERIE
+   ============================================================ */
+#galerie {
+  padding: var(--section-padding);
+  background-color: var(--couleur-blanc);
+}
+
+.galerie-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.75rem;
+}
+
+.galerie-item {
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-creme-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galerie-item:first-child {
+  grid-column: span 2;
+  aspect-ratio: 16/9;
+}
+
+.galerie-item:not(:first-child) {
+  aspect-ratio: 4/3;
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galerie-item:hover img {
+  transform: scale(1.05);
+}
+
+.galerie-placeholder {
+  font-size: 3rem;
+  color: rgba(42,26,26,0.12);
+  user-select: none;
+}
+
+/* ============================================================
+   SECTION : TÉMOIGNAGES
+   ============================================================ */
+#temoignages {
+  padding: var(--section-padding);
+  background-color: var(--couleur-creme);
+}
+
+.temoignages-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.temoignage-carte {
+  background-color: var(--couleur-blanc);
+  border-radius: var(--rayon-carte);
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(42,26,26,0.06);
+  border-bottom: 3px solid var(--couleur-or);
+}
+
+.temoignage-etoiles {
+  color: var(--couleur-or);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.temoignage-texte {
+  font-family: var(--font-menu);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--couleur-texte);
+  margin-bottom: 1.25rem;
+  line-height: 1.7;
+}
+
+.temoignage-auteur {
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--couleur-bordeaux);
+}
+
+.temoignage-ville {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--couleur-texte-clair);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.temoignage-quote {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-family: var(--font-titre);
+  font-size: 4rem;
+  color: var(--couleur-bordeaux);
+  opacity: 0.08;
+  line-height: 1;
+}
+
+.temoignage-source {
+  font-size: 0.75rem;
+  color: var(--couleur-texte-clair);
+  margin-top: 0.75rem;
+}
+
+/* ============================================================
+   SECTION : RÉSERVATION / CONTACT
+   ============================================================ */
+#reservation {
+  padding: var(--section-padding);
+  background-color: var(--couleur-blanc);
+}
+
+.reservation-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.reservation-info-titre {
+  font-family: var(--font-titre);
+  font-size: 1.5rem;
+  color: var(--couleur-bordeaux);
+  margin-bottom: 1rem;
+}
+
+.reservation-info-texte {
+  font-size: 0.97rem;
+  color: var(--couleur-texte-clair);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-icone {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact-texte strong {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--couleur-texte-clair);
+  margin-bottom: 0.2rem;
+}
+
+.contact-texte a {
+  color: var(--couleur-bordeaux);
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: color var(--transition);
+}
+
+.contact-texte a:hover {
+  color: var(--couleur-bordeaux-fonce);
+}
+
+.contact-texte span {
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+}
+
+/* Carte localisation */
+.localisation-bloc {
+  background-color: var(--couleur-creme);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.localisation-titre {
+  font-family: var(--font-titre);
+  font-size: 0.95rem;
+  color: var(--couleur-bordeaux);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.localisation-details {
+  font-size: 0.88rem;
+  color: var(--couleur-texte-clair);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Formulaire */
+.formulaire {
+  background-color: var(--couleur-creme);
+  padding: 2.5rem;
+  border-radius: var(--rayon-carte);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.formulaire-titre {
+  font-family: var(--font-titre);
+  font-size: 1.35rem;
+  color: var(--couleur-bordeaux);
+  margin-bottom: 1.5rem;
+}
+
+.form-groupe {
+  margin-bottom: 1.2rem;
+}
+
+.form-groupe label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--couleur-texte-clair);
+  margin-bottom: 0.4rem;
+}
+
+.form-groupe input,
+.form-groupe select,
+.form-groupe textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--couleur-bordure);
+  border-radius: var(--rayon-btn);
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-blanc);
+  transition: border-color var(--transition);
+  appearance: none;
+}
+
+.form-groupe input:focus,
+.form-groupe select:focus,
+.form-groupe textarea:focus {
+  outline: none;
+  border-color: var(--couleur-bordeaux);
+}
+
+.form-groupe textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-groupe-double {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-mentions {
+  font-size: 0.76rem;
+  color: var(--couleur-texte-clair);
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.form-succes {
+  display: none;
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: var(--rayon-btn);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+#footer {
+  background-color: var(--couleur-brun);
+  color: rgba(249,244,236,0.65);
+  padding: 3.5rem 1.5rem 1.5rem;
+}
+
+/* Trait décoratif doré */
+.footer-trait {
+  width: 80px;
+  height: 1px;
+  background-color: var(--couleur-or);
+  margin: 0 auto 2.5rem;
+}
+
+.footer-grille {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-nom {
+  font-family: var(--font-titre);
+  font-size: 1.5rem;
+  color: var(--couleur-creme);
+  margin-bottom: 0.3rem;
+}
+
+.footer-slogan {
+  font-family: var(--font-menu);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--couleur-or);
+  margin-bottom: 1rem;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.footer-titre {
+  font-family: var(--font-corps);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--couleur-or);
+  margin-bottom: 1.1rem;
+}
+
+.footer-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-liste a,
+.footer-liste span {
+  font-size: 0.88rem;
+  color: rgba(249,244,236,0.6);
+  transition: color var(--transition);
+}
+
+.footer-liste a:hover {
+  color: var(--couleur-or);
+}
+
+.footer-bas {
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.footer-credit a {
+  color: var(--couleur-or);
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE FIRST BREAKPOINTS
+   ============================================================ */
+@media (max-width: 900px) {
+  .footer-grille {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .galerie-grille {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .galerie-item:first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navigation mobile */
+  .menu-toggle { display: flex; }
+
+  .nav-liste {
+    display: none;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background-color: var(--couleur-brun);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 999;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-liste.ouverte { display: flex; }
+  .nav-resa { text-align: center; }
+
+  /* Horaires */
+  .horaires-wrapper { grid-template-columns: 1fr; }
+
+  /* Contact / réservation */
+  .reservation-wrapper { grid-template-columns: 1fr; }
+  .form-groupe-double { grid-template-columns: 1fr; }
+  .formulaire { padding: 1.75rem 1.25rem; }
+
+  /* Galerie */
+  .galerie-grille {
+    grid-template-columns: 1fr;
+  }
+  .galerie-item:first-child {
+    grid-column: span 1;
+  }
+
+  /* Hero horaires */
+  .hero-horaires-inner {
+    gap: 1rem 1.5rem;
+  }
+
+  /* Footer */
+  .footer-grille { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero-titre {
+    font-size: 2.4rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}

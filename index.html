@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       SEO — à personnaliser par client
+       ============================================================ -->
+  <title>Le Relais du Val — Restaurant bistrot à Bléré (37)</title>
+  <meta name="description" content="Le Relais du Val, restaurant de cuisine de terroir à Bléré. Carte du marché, produits locaux, vins de Loire. Réservation au 02 47 XX XX XX." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.lerelaisduval.fr/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Le Relais du Val — Restaurant bistrot à Bléré (37)" />
+  <meta property="og:description" content="Cuisine de terroir, produits locaux et vins de Loire. Réservez votre table." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:image" content="assets/og-image.jpg" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Le Relais du Val",
+    "description": "Restaurant de cuisine de terroir à Bléré, Touraine",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 Place de la République",
+      "addressLocality": "Bléré",
+      "postalCode": "37150",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33247000000",
+    "servesCuisine": "Française, Terroir",
+    "priceRange": "€€",
+    "openingHours": ["Mo-Fr 12:00-14:00", "Tu-Sa 19:30-22:00"]
+  }
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER — Navigation fixe
+       ============================================================ -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+
+      <a href="#hero" class="logo" aria-label="Accueil Le Relais du Val">
+        <!-- Option A : logo image -->
+        <!-- <img src="assets/logo.svg" alt="Logo Le Relais du Val" class="logo-img" /> -->
+
+        <!-- Option B : logo texte -->
+        <span class="logo-nom">Le Relais du Val</span>
+        <span class="logo-sous">Cuisine de terroir · Bléré</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navListe">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-liste" id="navListe" role="list">
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#galerie">Photos</a></li>
+          <li><a href="#temoignages">Avis</a></li>
+          <li><a href="#reservation" class="nav-resa">Réserver</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION HERO
+         ============================================================ -->
+    <section id="hero" aria-label="Présentation du restaurant">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-contenu">
+        <p class="hero-chapeau">Depuis 2012 · Bléré, Touraine</p>
+
+        <h1 class="hero-titre">Le Relais<br />du Val</h1>
+
+        <div class="hero-trait" aria-hidden="true"></div>
+
+        <p class="hero-accroche">
+          Cuisine de terroir, vins de Loire et accueil chaleureux<br />
+          au cœur de la Touraine
+        </p>
+
+        <div class="hero-actions">
+          <a href="#reservation" class="btn btn-or">Réserver une table</a>
+          <a href="#carte" class="btn btn-outline-blanc">Voir la carte du jour</a>
+        </div>
+      </div>
+
+      <!-- Bandeau horaires rapides -->
+      <div class="hero-horaires">
+        <div class="hero-horaires-inner">
+          <div class="hero-horaires-item">
+            <span class="icone" aria-hidden="true">☀️</span>
+            Midi : Mar–Dim 12h–14h
+          </div>
+          <div class="hero-horaires-item">
+            <span class="icone" aria-hidden="true">🌙</span>
+            Soir : Mar–Sam 19h30–22h
+          </div>
+          <div class="hero-horaires-item">
+            <span class="icone" aria-hidden="true">🚫</span>
+            Fermé lundi
+          </div>
+          <div class="hero-horaires-item">
+            <span class="icone" aria-hidden="true">📞</span>
+            <a href="tel:+33247000000" style="color:inherit">02 47 00 00 00</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION CARTE DU JOUR
+         ============================================================ -->
+    <section id="carte" aria-labelledby="carte-titre">
+      <div class="container">
+
+        <div class="section-entete">
+          <h2 class="section-titre" id="carte-titre">La carte du moment</h2>
+          <div class="section-ornement" aria-hidden="true">
+            <span class="section-ornement-texte">✦</span>
+          </div>
+          <p class="section-sous-titre">
+            Produits du marché, producteurs locaux, carte renouvelée chaque semaine.
+          </p>
+        </div>
+
+        <div class="carte-categories">
+
+          <!-- Entrées -->
+          <div>
+            <h3 class="carte-categorie-titre">
+              <span aria-hidden="true">✦</span> Entrées
+            </h3>
+            <div class="carte-grille">
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <!-- <img src="assets/plat-1.jpg" alt="Rillons de Tours dorés" /> -->
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Rillons de Tours dorés</h4>
+                    <span class="plat-prix">9 €</span>
+                  </div>
+                  <p class="plat-desc">Servis tièdes, salade de mâche, moutarde à l'ancienne</p>
+                  <span class="plat-badge suggestion">Suggestion du chef</span>
+                </div>
+              </article>
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Soupe de châtaignes</h4>
+                    <span class="plat-prix">8 €</span>
+                  </div>
+                  <p class="plat-desc">Crème fouettée, noisettes grillées, huile de truffe</p>
+                  <span class="plat-badge veggie">Végétarien</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Plats -->
+          <div>
+            <h3 class="carte-categorie-titre">
+              <span aria-hidden="true">✦</span> Plats
+            </h3>
+            <div class="carte-grille">
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Sandre de Loire poêlé</h4>
+                    <span class="plat-prix">22 €</span>
+                  </div>
+                  <p class="plat-desc">Beurre blanc au Vouvray, légumes du jardin, pommes grenailles</p>
+                  <span class="plat-badge suggestion">Suggestion du chef</span>
+                </div>
+              </article>
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Joue de bœuf braisée</h4>
+                    <span class="plat-prix">24 €</span>
+                  </div>
+                  <p class="plat-desc">Mijotée au Bourgueil 6h, purée maison, champignons forestiers</p>
+                </div>
+              </article>
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Risotto aux truffes</h4>
+                    <span class="plat-prix">20 €</span>
+                  </div>
+                  <p class="plat-desc">Arborio, parmesan 24 mois, copeaux de truffe noire du Périgord</p>
+                  <span class="plat-badge veggie">Végétarien</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Desserts -->
+          <div>
+            <h3 class="carte-categorie-titre">
+              <span aria-hidden="true">✦</span> Desserts
+            </h3>
+            <div class="carte-grille">
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Tarte Tatin maison</h4>
+                    <span class="plat-prix">9 €</span>
+                  </div>
+                  <p class="plat-desc">Pommes reinettes du Val de Loire, crème fraîche normande</p>
+                  <span class="plat-badge suggestion">Maison</span>
+                </div>
+              </article>
+
+              <article class="plat-carte">
+                <div class="plat-img-wrapper">
+                  <span class="img-placeholder" aria-hidden="true">🍽️</span>
+                </div>
+                <div class="plat-info">
+                  <div class="plat-header">
+                    <h4 class="plat-nom">Fromages du Berry</h4>
+                    <span class="plat-prix">10 €</span>
+                  </div>
+                  <p class="plat-desc">Sélection affinée, crottin de Chavignol, confiture de figue maison</p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+
+        <p class="carte-note">
+          Menus midi à partir de 18 € · Menus soir à partir de 32 €<br />
+          Carte des vins de Loire disponible sur demande
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION HORAIRES & INFOS PRATIQUES
+         ============================================================ -->
+    <section id="horaires" aria-labelledby="horaires-titre">
+      <div class="container">
+
+        <div class="section-entete">
+          <h2 class="section-titre" id="horaires-titre">Horaires &amp; accès</h2>
+          <div class="section-ornement" aria-hidden="true">
+            <span class="section-ornement-texte">✦</span>
+          </div>
+          <p class="section-sous-titre">
+            Nous vous accueillons avec plaisir — réservation conseillée le week-end.
+          </p>
+        </div>
+
+        <div class="horaires-wrapper">
+
+          <!-- Tableau horaires -->
+          <div class="horaires-tableau" role="table" aria-label="Horaires d'ouverture">
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Lundi</span>
+              <span class="horaires-service" role="cell">Fermé</span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Mardi</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> · <strong>19h30–22h</strong></span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Mercredi</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> · <strong>19h30–22h</strong></span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Jeudi</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> · <strong>19h30–22h</strong></span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Vendredi</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> · <strong>19h30–22h</strong></span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Samedi</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> · <strong>19h30–22h</strong></span>
+            </div>
+            <div class="horaires-ligne" role="row">
+              <span class="horaires-jour" role="cell">Dimanche</span>
+              <span class="horaires-service" role="cell"><strong>12h–14h</strong> uniquement</span>
+            </div>
+          </div>
+
+          <!-- Infos pratiques -->
+          <div class="horaires-infos">
+
+            <div class="horaire-info-bloc">
+              <span class="horaire-info-icone" aria-hidden="true">📞</span>
+              <div class="horaire-info-texte">
+                <strong>Réservation</strong>
+                <p>
+                  <a href="tel:+33247000000">02 47 00 00 00</a><br />
+                  ou via le formulaire ci-dessous
+                </p>
+              </div>
+            </div>
+
+            <div class="horaire-info-bloc">
+              <span class="horaire-info-icone" aria-hidden="true">📍</span>
+              <div class="horaire-info-texte">
+                <strong>Adresse</strong>
+                <p>12 Place de la République<br />37150 Bléré</p>
+              </div>
+            </div>
+
+            <div class="horaire-info-bloc">
+              <span class="horaire-info-icone" aria-hidden="true">🅿️</span>
+              <div class="horaire-info-texte">
+                <strong>Parking &amp; accès</strong>
+                <p>
+                  Parking gratuit place de la République (face au restaurant)<br />
+                  Arrêt bus ligne 6 à 50 m · Vélos bienvenus
+                </p>
+              </div>
+            </div>
+
+            <div class="horaire-info-bloc">
+              <span class="horaire-info-icone" aria-hidden="true">🎂</span>
+              <div class="horaire-info-texte">
+                <strong>Groupes &amp; événements</strong>
+                <p>
+                  Salle privatisable jusqu'à 30 personnes.<br />
+                  Menus groupes sur devis.
+                  <a href="mailto:contact@lerelaisduval.fr" style="color:var(--couleur-or-clair)"> Nous contacter</a>
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION GALERIE
+         ============================================================ -->
+    <section id="galerie" aria-labelledby="galerie-titre">
+      <div class="container">
+
+        <div class="section-entete">
+          <h2 class="section-titre" id="galerie-titre">L'ambiance du Relais</h2>
+          <div class="section-ornement" aria-hidden="true">
+            <span class="section-ornement-texte">✦</span>
+          </div>
+          <p class="section-sous-titre">Une salle chaleureuse, des assiettes soignées.</p>
+        </div>
+
+        <div class="galerie-grille">
+          <!-- Remplacer chaque placeholder par :
+               <img src="assets/galerie-X.jpg" alt="description" /> -->
+          <div class="galerie-item">
+            <span class="galerie-placeholder" aria-label="Photo de la salle">📷</span>
+          </div>
+          <div class="galerie-item">
+            <span class="galerie-placeholder" aria-label="Photo d'un plat">📷</span>
+          </div>
+          <div class="galerie-item">
+            <span class="galerie-placeholder" aria-label="Photo terrasse">📷</span>
+          </div>
+          <div class="galerie-item">
+            <span class="galerie-placeholder" aria-label="Photo bar">📷</span>
+          </div>
+          <div class="galerie-item">
+            <span class="galerie-placeholder" aria-label="Photo plat du chef">📷</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION TÉMOIGNAGES
+         ============================================================ -->
+    <section id="temoignages" aria-labelledby="temoignages-titre">
+      <div class="container">
+
+        <div class="section-entete">
+          <h2 class="section-titre" id="temoignages-titre">Ce que disent nos convives</h2>
+          <div class="section-ornement" aria-hidden="true">
+            <span class="section-ornement-texte">✦</span>
+          </div>
+          <p class="section-sous-titre">Plus de 120 avis 5 étoiles sur Google &amp; TripAdvisor.</p>
+        </div>
+
+        <div class="temoignages-grille">
+
+          <article class="temoignage-carte">
+            <span class="temoignage-quote" aria-hidden="true">"</span>
+            <p class="temoignage-etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="temoignage-texte">
+              Un vrai repas de terroir comme on n'en fait plus ! Le sandre au beurre blanc
+              était exceptionnel, et les vins conseillés avec passion. On reviendra sans faute.
+            </p>
+            <p class="temoignage-auteur">
+              Martine &amp; Claude B.
+              <span class="temoignage-ville"> · Montbazon</span>
+            </p>
+            <p class="temoignage-source">via Google</p>
+          </article>
+
+          <article class="temoignage-carte">
+            <span class="temoignage-quote" aria-hidden="true">"</span>
+            <p class="temoignage-etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="temoignage-texte">
+              Repas d'anniversaire pour 20 personnes, tout était parfait.
+              L'accueil, les assiettes soignées, la tarte Tatin maison… un vrai régal.
+              Merci à toute l'équipe !
+            </p>
+            <p class="temoignage-auteur">
+              Famille Renard
+              <span class="temoignage-ville"> · Loches</span>
+            </p>
+            <p class="temoignage-source">via TripAdvisor</p>
+          </article>
+
+          <article class="temoignage-carte">
+            <span class="temoignage-quote" aria-hidden="true">"</span>
+            <p class="temoignage-etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="temoignage-texte">
+              Menu du midi à 18 € incroyable de générosité. Cadre authentique,
+              service attentionné. Le meilleur rapport qualité-prix de la région.
+            </p>
+            <p class="temoignage-auteur">
+              Pierre-Antoine M.
+              <span class="temoignage-ville"> · Tours</span>
+            </p>
+            <p class="temoignage-source">via Google</p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION RÉSERVATION / CONTACT
+         ============================================================ -->
+    <section id="reservation" aria-labelledby="reservation-titre">
+      <div class="container">
+
+        <div class="section-entete">
+          <h2 class="section-titre" id="reservation-titre">Réserver une table</h2>
+          <div class="section-ornement" aria-hidden="true">
+            <span class="section-ornement-texte">✦</span>
+          </div>
+          <p class="section-sous-titre">
+            Réservation conseillée le week-end. Réponse sous 24h.
+          </p>
+        </div>
+
+        <div class="reservation-wrapper">
+
+          <!-- Infos contact -->
+          <div>
+            <h3 class="reservation-info-titre">Nous contacter</h3>
+            <p class="reservation-info-texte">
+              Pour toute réservation de groupe, événement privé ou demande spéciale,
+              n'hésitez pas à nous appeler directement.
+            </p>
+
+            <ul class="contact-items" role="list">
+              <li class="contact-item">
+                <span class="contact-icone" aria-hidden="true">📞</span>
+                <div class="contact-texte">
+                  <strong>Téléphone</strong>
+                  <a href="tel:+33247000000">02 47 00 00 00</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icone" aria-hidden="true">✉️</span>
+                <div class="contact-texte">
+                  <strong>Email</strong>
+                  <a href="mailto:contact@lerelaisduval.fr">contact@lerelaisduval.fr</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icone" aria-hidden="true">📍</span>
+                <div class="contact-texte">
+                  <strong>Adresse</strong>
+                  <span>12 Place de la République, 37150 Bléré</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="localisation-bloc">
+              <p class="localisation-titre">🅿️ Accès &amp; parking</p>
+              <div class="localisation-details">
+                <span>Parking gratuit place de la République</span>
+                <span>À 25 min de Tours · 15 min de Loches</span>
+                <span>Accessible PMR</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de réservation -->
+          <div class="formulaire">
+            <h3 class="formulaire-titre">Demande de réservation</h3>
+
+            <!--
+              Remplacer FORMSPREE_ID par votre identifiant Formspree.
+              Ex : https://formspree.io/f/xpzgabcd
+            -->
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/FORMSPREE_ID"
+              method="POST"
+              novalidate
+            >
+              <div class="form-groupe-double">
+                <div class="form-groupe">
+                  <label for="prenom">Prénom *</label>
+                  <input type="text" id="prenom" name="prenom" required autocomplete="given-name" placeholder="Marie" />
+                </div>
+                <div class="form-groupe">
+                  <label for="nom">Nom *</label>
+                  <input type="text" id="nom" name="nom" required autocomplete="family-name" placeholder="Dupont" />
+                </div>
+              </div>
+
+              <div class="form-groupe-double">
+                <div class="form-groupe">
+                  <label for="telephone">Téléphone *</label>
+                  <input type="tel" id="telephone" name="telephone" required autocomplete="tel" placeholder="06 12 34 56 78" />
+                </div>
+                <div class="form-groupe">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email" placeholder="marie@exemple.fr" />
+                </div>
+              </div>
+
+              <div class="form-groupe-double">
+                <div class="form-groupe">
+                  <label for="date">Date souhaitée *</label>
+                  <input type="date" id="date" name="date" required />
+                </div>
+                <div class="form-groupe">
+                  <label for="service">Service *</label>
+                  <select id="service" name="service" required>
+                    <option value="" disabled selected>— Choisir —</option>
+                    <option value="midi">Déjeuner (12h–14h)</option>
+                    <option value="soir">Dîner (19h30–22h)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-groupe-double">
+                <div class="form-groupe">
+                  <label for="couverts">Nombre de couverts *</label>
+                  <select id="couverts" name="couverts" required>
+                    <option value="" disabled selected>— Personnes —</option>
+                    <option value="1">1 personne</option>
+                    <option value="2">2 personnes</option>
+                    <option value="3">3 personnes</option>
+                    <option value="4">4 personnes</option>
+                    <option value="5">5 personnes</option>
+                    <option value="6">6 personnes</option>
+                    <option value="7+">7 personnes et +</option>
+                  </select>
+                </div>
+                <div class="form-groupe">
+                  <label for="occasion">Occasion</label>
+                  <select id="occasion" name="occasion">
+                    <option value="" disabled selected>— Optionnel —</option>
+                    <option value="anniversaire">Anniversaire</option>
+                    <option value="romantique">Repas romantique</option>
+                    <option value="affaires">Repas d'affaires</option>
+                    <option value="famille">Réunion de famille</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-groupe">
+                <label for="message">Demandes particulières</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Allergie, régime alimentaire, chaise bébé, surprise d'anniversaire…"
+                ></textarea>
+              </div>
+
+              <!-- Honeypot anti-spam -->
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <button type="submit" class="btn btn-bordeaux" style="width:100%">
+                Envoyer ma demande
+              </button>
+
+              <p class="form-mentions">
+                * Champs obligatoires. Confirmation par téléphone ou email sous 24h.
+              </p>
+
+              <div class="form-succes" id="formSucces" role="alert">
+                ✅ Merci ! Votre demande est bien reçue. Nous vous confirmons votre réservation sous 24h.
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer-trait" aria-hidden="true"></div>
+
+      <div class="footer-grille">
+
+        <div>
+          <p class="footer-nom">Le Relais du Val</p>
+          <p class="footer-slogan">Cuisine de terroir en Touraine</p>
+          <p class="footer-desc">
+            Restaurant bistrot ancré dans les saveurs de la Loire.
+            Produits locaux, vins de terroir, accueil sincère depuis 2012.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-titre">Navigation</p>
+          <ul class="footer-liste" role="list">
+            <li><a href="#carte">La carte du moment</a></li>
+            <li><a href="#horaires">Horaires &amp; accès</a></li>
+            <li><a href="#galerie">Photos</a></li>
+            <li><a href="#temoignages">Avis clients</a></li>
+            <li><a href="#reservation">Réserver une table</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-titre">Contact</p>
+          <ul class="footer-liste" role="list">
+            <li><a href="tel:+33247000000">02 47 00 00 00</a></li>
+            <li><a href="mailto:contact@lerelaisduval.fr">contact@lerelaisduval.fr</a></li>
+            <li><span>12 Place de la République</span></li>
+            <li><span>37150 Bléré</span></li>
+            <li><span>Mar–Sam midi &amp; soir · Dim midi</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bas">
+        <p>© <span id="annee"></span> Le Relais du Val — SIRET 000 000 000 00000</p>
+        <p class="footer-credit">
+          Site réalisé par <a href="#" rel="noopener">Edward Webdesign</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
